@@ -1,11 +1,11 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-r from-[#2E1A47] via-[#87366c] to-[#e20783] flex flex-col justify-between">
+  <div class="min-h-screen bg-gradient-to-r from-[#2E1A47] via-[#692954] to-[#B84357] flex flex-col justify-between">
     <!-- Header Mini Dukamarket -->
     <header class="bg-white py-4 shadow-sm">
       <div class="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between">
         <NuxtLink to="/" class="flex items-center gap-1.5">
-          <span class="text-2xl font-black text-[#233a95] tracking-tight lowercase">
-            Nyala<span class="text-yellow-400">.lab</span>
+          <span class="text-2xl font-black text-[#882D57] tracking-tight lowercase">
+            Nyala<span class="text-[#EC4899]">.lab</span>
           </span>
           <span class="text-lg font-medium text-gray-800 ml-3">Buat Akun</span>
         </NuxtLink>

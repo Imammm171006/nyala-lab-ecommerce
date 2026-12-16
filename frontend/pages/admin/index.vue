@@ -1,5 +1,5 @@
 <template>
-  <div class="flex min-h-screen bg-gray-100">
+  <div class="flex min-h-screen bg-gradient-to-r from-[#2E1A47] via-[#87366c] to-[#e20783]">
     <!-- Sidebar Admin -->
     <AdminSidebar />
 

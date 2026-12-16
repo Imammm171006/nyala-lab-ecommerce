@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T05:21:48.323Z",
+  "date": "2026-12-16T07:42:48.382Z",
   "preset": "nitro-dev",
   "framework": {
     "name": "nuxt",
@@ -9,10 +9,10 @@
     "nitro": "2.13.4"
   },
   "dev": {
-    "pid": 27548,
+    "pid": 14856,
     "workerAddress": {
       "host": "localhost",
-      "port": 54743
+      "port": 53844
     }
   }
 }
