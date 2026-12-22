@@ -1,5 +1,5 @@
 <template>
-  <footer class="mt-16">
+  <footer id="tentang kami" class="mt-16">
     <!-- 1. Pre-Footer: Social, Newsletter, App Download -->
     <div class="bg-[#2a2e39] text-white py-10 border-b border-gray-700">
       <div class="w-full px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">

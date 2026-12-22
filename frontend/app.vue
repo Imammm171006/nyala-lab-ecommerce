@@ -19,3 +19,15 @@ onMounted(async () => {
   }
 })
 </script>
+<style>
+html {
+  scroll-behavior: smooth;
+}
+.page-enter-active {
+  transition: opacity 0.35s ease-out, transform 0.35s ease-out;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+</style>

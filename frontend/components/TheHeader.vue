@@ -1,262 +1,119 @@
 <template>
-  <header class="text-white sticky top-0 z-50 shadow-md">
-    <!-- 1. Top Utility Bar -->
-    <div class="bg-[#1e3282] text-[12px] py-1.5 border-b border-white/10 font-normal">
+  <header class="sticky top-0 z-50">
+    <div class="bg-[#1A0F2E] text-white text-[12px] py-1.5 border-b border-white/10">
       <div class="w-full px-4 sm:px-6 lg:px-10 flex flex-wrap justify-between items-center gap-2">
-        <!-- Left: Language, Currency, Phone -->
         <div class="flex items-center space-x-4 text-white/80">
-          <div class="flex items-center gap-1 cursor-pointer hover:text-white transition">
-            <span>Bahasa: <strong>Bahasa Indonesia</strong></span>
-            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </div>
+          <span>Bahasa: <strong class="text-white">Bahasa Indonesia</strong></span>
           <span class="text-white/20">|</span>
-          <div class="flex items-center gap-1 cursor-pointer hover:text-white transition">
-            <span>Mata Uang: <strong>IDR (Rp)</strong></span>
-            <svg class="w-3 h-3 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </div>
-          <span class="text-white/20">|</span>
-          <div class="flex items-center gap-1.5 hover:text-white transition">
-            <svg class="w-3.5 h-3.5 text-[#2E5AAB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-            </svg>
-            <span>Butuh Bantuan? <strong class="text-white">+62 1237 4568 89</strong></span>
-          </div>
+          <span>Mata Uang: <strong class="text-white">IDR (Rp)</strong></span>
+          <span class="text-white/20 hidden sm:inline">|</span>
+          <span class="hidden sm:inline">Butuh Bantuan? <strong class="text-white">+62 1237 4568 89</strong></span>
         </div>
-
-        <!-- Right: Links & Admin -->
         <div class="flex items-center space-x-4 text-white/80">
-          <NuxtLink to="/" class="hover:text-white transition">Tentang Kami</NuxtLink>
+          <a href="#tentang-kami" @click.prevent="scrollToAbout" class="hover:text-pink-300 transition cursor-pointer">Tentang Kami</a>
           <span class="text-white/20">|</span>
-          <NuxtLink to="/orders" class="hover:text-white transition">Lacak Orderan</NuxtLink>
+          <NuxtLink to="/orders" class="hover:text-pink-300 transition">Lacak Orderan</NuxtLink>
           <span class="text-white/20">|</span>
-          <NuxtLink to="/" class="hover:text-white transition">Hubungi Kami</NuxtLink>
+          <NuxtLink to="/" class="hover:text-pink-300 transition">Hubungi Kami</NuxtLink>
           <span class="text-white/20">|</span>
-          <NuxtLink to="/" class="hover:text-white transition">FAQ</NuxtLink>
-
-          <!-- Admin Portal Link (if admin) -->
+          <NuxtLink to="/" class="hover:text-pink-300 transition">FAQ</NuxtLink>
           <template v-if="authStore.isAdmin">
             <span class="text-white/20">|</span>
-            <NuxtLink
-              to="/admin"
-              class="bg-[#2E5AAB] text-gray-950 font-bold px-2 py-0.5 rounded text-[11px] hover:bg-yellow-400 transition flex items-center gap-1"
-            >
-              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              </svg>
-              Admin Panel
-            </NuxtLink>
+            <NuxtLink to="/admin" class="bg-[#EC4899] text-white font-bold px-2.5 py-0.5 rounded text-[11px] hover:bg-[#DB2777] transition">Admin Panel</NuxtLink>
           </template>
         </div>
       </div>
     </div>
 
-    <!-- 2. Main Header: Logo, Search, Actions -->
-    <div class="bg-[#EC4899] py-4">
-      <div class="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between gap-6">
-        <!-- Logo Nyala.labmarket -->
-        <NuxtLink to="/" class="flex items-center gap-1.5 flex-shrink-0 group">
-          <span class="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#ffffff] font-sans lowercase">
-            Nyala<span class="text-yellow-400">.lab</span>
-          </span>
-          <div class="w-2 h-2 rounded-full bg-[#2E5AAB] mb-3"></div>
-        </NuxtLink>
-
-        <!-- Center Search Bar with Category Select -->
-        <div class="flex-1 max-w-3xl xl:max-w-4xl hidden md:block">
-          <form @submit.prevent="handleSearch" class="bg-white rounded overflow-hidden flex items-center shadow-sm">
-            <!-- Category Dropdown Select -->
-            <div class="relative flex-shrink-0">
-              <select
-                v-model="selectedCategory"
-                class="bg-transparent text-gray-700 text-xs py-2.5 pl-3 pr-7 font-medium border-r border-gray-200 focus:outline-none cursor-pointer appearance-none"
-              >
-                <option value="">Semua Kategori</option>
-                <option v-for="cat in categories" :key="cat.id" :value="cat.id">
-                  {{ cat.name }}
-                </option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-500">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-              </div>
+    <div class="bg-gradient-to-r from-[#2E1A47] via-[#87366c] to-[#e20783] pt-4 pb-8 text-white">
+      <div class="w-full px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+        <div class="lg:col-span-5 flex items-center gap-2.5 order-2 lg:order-1">
+          <div class="relative group flex-shrink-0">
+            <button class="bg-white text-[#2E1A47] hover:bg-pink-50 font-bold py-2.5 px-3.5 rounded-full flex items-center gap-2 transition shadow-sm text-xs">
+              <svg class="w-4 h-4 text-[#EC4899]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+              <span class="tracking-wider uppercase font-extrabold text-[11px]">PILIH KATEGORI</span>
+            </button>
+            <div class="absolute left-0 top-full w-60 bg-white text-gray-800 shadow-xl border border-gray-100 rounded-xl py-2 hidden group-hover:block z-50 text-xs">
+              <NuxtLink v-for="cat in categories" :key="cat.id" :to="`/products?category_id=${cat.id}`" class="px-4 py-2.5 hover:bg-pink-50 hover:text-[#EC4899] flex items-center justify-between transition font-medium"><span>{{ cat.name }}</span></NuxtLink>
+              <NuxtLink to="/products" class="px-4 py-2.5 bg-gray-50 text-[#EC4899] font-bold block text-center mt-1 hover:bg-pink-50 transition">Lihat Semua Kategori &rarr;</NuxtLink>
             </div>
+          </div>
 
-            <!-- Text Input -->
-            <input
-              v-model="searchQuery"
-              type="text"
-              placeholder="Aku mau belanja..."
-              class="flex-1 px-4 py-2.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none"
-            />
-
-            <!-- Search Button -->
-            <button
-              type="submit"
-              class="bg-[#2E5AAB] hover:bg-[#e0a800] text-gray-950 px-5 py-2.5 transition flex items-center justify-center font-bold"
-              title="Cari"
-            >
-              <svg class="w-4 h-4 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-              </svg>
+          <form @submit.prevent="handleSearch" class="flex-1 bg-white rounded-full overflow-hidden flex items-center shadow-sm p-0.5">
+            <select v-model="selectedCategory" class="hidden sm:block bg-transparent text-gray-700 text-[11px] py-2 pl-3 pr-2 font-semibold border-r border-gray-200 focus:outline-none cursor-pointer max-w-[125px] truncate">
+              <option value="">Semua Kategori</option>
+              <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.name }}</option>
+            </select>
+            <input v-model="searchQuery" type="text" placeholder="Aku mau belanja..." class="flex-1 px-3 py-1.5 text-xs text-gray-800 placeholder-gray-400 focus:outline-none min-w-0" />
+            <button type="submit" class="bg-[#EC4899] hover:bg-[#DB2777] text-white w-8 h-8 rounded-full transition flex items-center justify-center flex-shrink-0 cursor-pointer" title="Cari">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
             </button>
           </form>
         </div>
 
-        <!-- Right Side Utility Actions -->
-        <div class="flex items-center space-x-6 text-white flex-shrink-0">
-          <!-- 1. User / My Account -->
-          <div class="relative group cursor-pointer py-1">
-            <div class="flex items-center gap-2.5 hover:opacity-90 transition">
-              <div class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/90">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                </svg>
+        <div class="lg:col-span-2 flex justify-center order-1 lg:order-2">
+          <NuxtLink to="/" class="flex items-center gap-1.5 group">
+            <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-sans lowercase drop-shadow-sm">nyala<span class="text-pink-200">.lab</span></span>
+            <div class="w-2.5 h-2.5 rounded-full bg-yellow-300 mb-3"></div>
+          </NuxtLink>
+        </div>
+
+        <div class="lg:col-span-5 flex items-center justify-end gap-2.5 order-3">
+          <div class="relative group cursor-pointer">
+            <div class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full transition">
+              <div class="w-7 h-7 rounded-full bg-white text-[#87366c] flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
               </div>
-              <div class="text-left leading-tight hidden lg:block">
-                <span class="text-[11px] text-white/70 block">
-                  {{ authStore.isAuthenticated ? 'Halo,' : 'Masuk' }}
-                </span>
-                <span class="text-xs font-bold text-white block max-w-[100px] truncate">
-                  {{ authStore.isAuthenticated ? authStore.user?.name : 'Akun Saya' }}
-                </span>
+              <div class="text-left leading-tight hidden sm:block">
+                <span class="text-[10px] text-pink-100 block">{{ authStore.isAuthenticated ? 'Halo,' : 'Masuk' }}</span>
+                <span class="text-xs font-bold text-white block max-w-[115px] truncate">{{ authStore.isAuthenticated ? authStore.user?.name : 'Akun Saya' }}</span>
               </div>
             </div>
-
-            <!-- Dropdown Menu -->
-            <div class="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-xl py-2 hidden group-hover:block z-50 text-xs border border-gray-100">
+            <div class="absolute right-0 mt-2 w-52 bg-white text-gray-800 rounded-xl shadow-xl border border-gray-100 py-2 hidden group-hover:block z-50 text-xs">
               <template v-if="authStore.isAuthenticated">
-                <div class="px-4 py-2 border-b border-gray-100 text-gray-500">
-                  Masuk sebagai <br />
-                  <strong class="text-gray-900 font-semibold">{{ authStore.user?.email }}</strong>
-                </div>
-                <NuxtLink to="/orders" class="block px-4 py-2 hover:bg-gray-50 hover:text-[#EC4899] font-medium transition">
-                  Pesanan & Lacak Pengiriman
-                </NuxtLink>
-                <NuxtLink v-if="authStore.isAdmin" to="/admin" class="block px-4 py-2 hover:bg-gray-50 hover:text-[#EC4899] font-medium transition text-blue-600">
-                  Panel Kontrol Admin
-                </NuxtLink>
-                <button
-                  @click="authStore.logout"
-                  class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 font-semibold transition"
-                >
-                  Keluar
-                </button>
+                <div class="px-4 py-2 border-b border-gray-100 text-gray-500">Masuk sebagai <br /><strong class="text-gray-900 font-semibold truncate block">{{ authStore.user?.email }}</strong></div>
+                <NuxtLink to="/orders" class="block px-4 py-2 hover:bg-pink-50 hover:text-[#EC4899] font-medium">Pesanan & Lacak Pengiriman</NuxtLink>
+                <NuxtLink v-if="authStore.isAdmin" to="/admin" class="block px-4 py-2 hover:bg-pink-50 hover:text-[#EC4899] font-medium">Panel Kontrol Admin</NuxtLink>
+                <button @click="authStore.logout" class="w-full text-left px-4 py-2 hover:bg-red-50 text-red-600 font-semibold transition border-t border-gray-100 mt-1">Keluar</button>
               </template>
               <template v-else>
-                <NuxtLink to="/login" class="block px-4 py-2 hover:bg-gray-50 hover:text-[#EC4899] font-semibold transition">
-                  Masuk
-                </NuxtLink>
-                <NuxtLink to="/register" class="block px-4 py-2 hover:bg-gray-50 hover:text-[#EC4899] font-medium transition">
-                  Buat akun
-                </NuxtLink>
+                <NuxtLink to="/login" class="block px-4 py-2 hover:bg-pink-50 hover:text-[#EC4899] font-semibold">Masuk</NuxtLink>
+                <NuxtLink to="/register" class="block px-4 py-2 hover:bg-pink-50 hover:text-[#EC4899] font-semibold">Buat akun</NuxtLink>
               </template>
             </div>
           </div>
 
-          <!-- 2. Wishlist / Favorites -->
-          <NuxtLink to="/wishlist" class="flex items-center gap-2.5 hover:opacity-90 transition group cursor-pointer" title="Daftar Keinginan">
+          <NuxtLink to="/wishlist" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full transition">
             <div class="relative">
-              <svg class="w-6 h-6 text-white group-hover:text-[#2E5AAB] transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
-              </svg>
-              <span class="absolute -top-1.5 -right-2 bg-[#2E5AAB] text-gray-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center">
-                {{ wishlistStore.totalCount }}
-              </span>
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+              <span class="absolute -top-1.5 -right-2 bg-yellow-300 text-[#2E1A47] text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">{{ wishlistStore.totalCount }}</span>
             </div>
-            <div class="text-left leading-tight hidden xl:block">
-              <span class="text-[11px] text-white/70 block">Favorit</span>
-              <span class="text-xs font-bold text-white block">Daftar Keinginan</span>
-            </div>
+            <div class="text-left leading-tight hidden xl:block"><span class="text-[10px] text-pink-100 block">Favorit</span><span class="text-xs font-bold text-white block">{{ wishlistStore.totalCount }}</span></div>
           </NuxtLink>
 
-          <!-- 3. Your Cart -->
-          <NuxtLink to="/cart" class="flex items-center gap-2.5 hover:opacity-90 transition group cursor-pointer" title="Lihat Keranjang">
+          <NuxtLink to="/cart" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/20 px-3.5 py-1.5 rounded-full transition">
             <div class="relative">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
-              </svg>
-              <span
-                class="absolute -top-1.5 -right-2 bg-[#2E5AAB] text-gray-950 text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center"
-              >
-                {{ cartStore.totalCount }}
-              </span>
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+              <span class="absolute -top-1.5 -right-2 bg-yellow-300 text-[#2E1A47] text-[9px] font-extrabold w-4 h-4 rounded-full flex items-center justify-center">{{ cartStore.totalCount }}</span>
             </div>
-            <div class="text-left leading-tight hidden lg:block">
-              <span class="text-[11px] text-white/70 block">Keranjang:</span>
-              <span class="text-xs font-bold text-[#2E5AAB] block">
-                {{ formatRupiah(cartStore.totalPrice) }}
-              </span>
-            </div>
+            <div class="text-left leading-tight hidden md:block"><span class="text-[10px] text-pink-100 block">Keranjang</span><span class="text-xs font-bold text-white block">{{ formatRupiah(cartStore.totalPrice) }}</span></div>
           </NuxtLink>
         </div>
       </div>
     </div>
 
-    <!-- 3. Secondary Navigation Bar: Department & Links -->
-    <div class="bg-[#1d317e] border-t border-white/10 text-xs font-medium">
-      <div class="w-full px-4 sm:px-6 lg:px-10 flex items-center justify-between">
-        <!-- Left: PILIH KATEGORI Dropdown -->
-        <div class="relative group">
-          <button class="bg-[#172554] text-white font-bold py-3 px-5 flex items-center gap-3 hover:bg-[#152048] transition">
-            <svg class="w-4 h-4 text-[#2E5AAB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <span class="tracking-wider uppercase font-bold text-[11px]">PILIH KATEGORI</span>
-            <svg class="w-3.5 h-3.5 opacity-70 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-
-          <!-- Department Menu Dropdown -->
-          <div class="absolute left-0 top-full w-60 bg-white text-gray-800 shadow-xl border border-gray-100 hidden group-hover:block z-50 py-1">
-            <NuxtLink
-              v-for="cat in categories"
-              :key="cat.id"
-              :to="`/products?category_id=${cat.id}`"
-              class="px-4 py-2 hover:bg-blue-50 hover:text-[#EC4899] flex items-center justify-between transition border-b border-gray-50 last:border-none"
-            >
-              <span>{{ cat.name }}</span>
-              <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-              </svg>
-            </NuxtLink>
-            <NuxtLink to="/products" class="px-4 py-2.5 bg-gray-50 text-[#EC4899] font-bold block text-center hover:bg-gray-100 transition">
-              Lihat Semua Kategori &rarr;
-            </NuxtLink>
-          </div>
-        </div>
-
-        <!-- Middle: Nav Links -->
-        <nav class="hidden md:flex items-center space-x-6 text-white/90 uppercase text-[11px] font-bold tracking-wider">
-          <NuxtLink to="/" class="hover:text-[#2E5AAB] transition py-3 flex items-center gap-1">
-            <span>BERANDA</span>
-            <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </NuxtLink>
-          <NuxtLink to="/" class="hover:text-[#2E5AAB] transition py-3 text-white">TENTANG KAMI</NuxtLink>
-          <NuxtLink to="/products" class="hover:text-white transition py-3 flex items-center gap-1">
-            <span>BELANJA</span>
-            <svg class="w-2.5 h-2.5 opacity-60" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
-          </NuxtLink>
-        <NuxtLink to="/products?flash_sale=true" class="hover:text-[#2E5AAB] transition py-3 text-amber-300">PROMO HARI INI
-          </NuxtLink>
-          <NuxtLink to="/orders" class="hover:text-[#2E5AAB] transition py-3">PESANAN SAYA</NuxtLink>
-        </nav>
-
-        <!-- Right: Promo Text -->
-        <div class="text-[11px] text-white/80 hidden lg:flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-[#2E5AAB]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-          </svg>
-          <span>Minimal Belanja <strong class="text-white">Rp 50.000</strong> Gratis Ongkir</span>
-        </div>
-      </div>
-    </div>
+    <div class="relative z-20 -mt-5 px-4 sm:px-6 lg:px-10 mb-2">
+   <div class="max-w-5xl mx-auto bg-white rounded-full shadow-lg border border-gray-100 py-2 px-6 flex flex-wrap items-center justify-center gap-5 sm:gap-7 text-xs font-bold text-gray-700 uppercase tracking-wide">
+      <NuxtLink to="/" @click="scrollToTop" class="hover:text-[#EC4899] transition">BERANDA</NuxtLink>
+        <a href="#tentang-kami" @click.prevent="scrollToAbout" class="hover:text-[#EC4899] transition cursor-pointer">TENTANG KAMI</a>
+        <NuxtLink to="/products" @click="scrollToTop" class="hover:text-[#EC4899] transition">BELANJA</NuxtLink>
+        <a href="/#promo-hari-ini" @click.prevent="scrollToPromo" class="text-[#EC4899] hover:text-[#87366c] transition cursor-pointer">PROMO HARI INI</a>
+        <NuxtLink to="/orders" @click="scrollToTop" class="hover:text-[#EC4899] transition">PESANAN SAYA</NuxtLink>
+     <span class="bg-gradient-to-r from-[#e20783] to-[#EC4899] text-white text-[11px] font-semibold px-3.5 py-1 rounded-full normal-case shadow-sm">
+       ⚡ Gratis Ongkir Min. Rp 50.000
+     </span>
+   </div>
+ </div>
   </header>
 </template>
 
@@ -272,11 +129,32 @@ const cartStore = useCartStore()
 const wishlistStore = useWishlistStore()
 const { formatRupiah } = useFormat()
 const api = useApi()
-
+const scrollToAbout = () => {
+  const el = document.getElementById('tentang-kami') || document.querySelector('footer')
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  } else {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
+  }
+}
+const scrollToTop = () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
 const searchQuery = ref('')
 const selectedCategory = ref('')
 const categories = ref<any[]>([])
 const route = useRoute()
+const scrollToPromo = async () => {
+  if (route.path !== '/') {
+    await navigateTo('/')
+    setTimeout(() => {
+      document.getElementById('promo-hari-ini')?.scrollIntoView({ behavior: 'smooth' })
+    }, 350)
+  } else {
+    document.getElementById('promo-hari-ini')?.scrollIntoView({ behavior: 'smooth' })
+  }
+}
+
 
 onMounted(async () => {
   if (route.query.q) {

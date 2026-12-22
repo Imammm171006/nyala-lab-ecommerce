@@ -9,6 +9,7 @@ export default defineNuxtConfig({
   ],
   css: ['~/assets/css/main.css'],
   app: {
+    pageTransition: { name: 'page' },
     head: {
       title: 'Nyala.lab - Elektronik Pilihan',
       meta: [

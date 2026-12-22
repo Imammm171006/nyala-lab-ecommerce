@@ -61,7 +61,7 @@
       </section>
 
      <!-- 3. Bento Tengah: Kategori Populer & Promo Hari Ini -->
-    <section class="w-full px-4 sm:px-6 lg:px-10">
+    <section id="promo-hari-ini" class="w-full px-4 sm:px-6 lg:px-10 scroll-mt-36">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div class="lg:col-span-5 flex flex-col justify-between gap-4">
           <CategoryGrid :categories="categories" />

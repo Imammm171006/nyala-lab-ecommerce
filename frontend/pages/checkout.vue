@@ -223,8 +223,8 @@ const courierOptions = [
 const selectedCourier = ref(courierOptions[0].name)
 
 const paymentMethods = [
-  { id: 1, name: 'Transfer Bank / Virtual Account (BCA)', desc: 'Verifikasi pembayaran otomatis 24/7 secara instan' },
-  { id: 2, name: 'Kartu Kredit / Debit (VISA / MasterCard)', desc: 'Pembayaran terenkripsi 3D-Secure yang aman' },
+  { id: 1, name: 'Transfer Bank / Virtual Account', desc: 'Verifikasi pembayaran otomatis 24/7 secara instan' },
+  { id: 2, name: 'Kartu Kredit / Debit', desc: 'Pembayaran terenkripsi 3D-Secure yang aman' },
   { id: 3, name: 'Dompet Digital / QRIS Instan', desc: 'Pindai dan bayar langsung dari aplikasi mobile banking atau e-wallet' },
   { id: 4, name: 'Bayar di Tempat (COD)', desc: 'Bayar tunai langsung ke kurir saat pesanan tiba' }
 ]
